@@ -1062,7 +1062,7 @@ header p {
   .toc-body {
     flex: 1 !important;
     overflow-y: auto !important;
-    padding: 1.5rem 1.5rem !important;
+    padding: 1rem 0.75rem !important;
   }
 
   .toc-body::-webkit-scrollbar {
@@ -1093,13 +1093,15 @@ header p {
     text-transform: uppercase !important;
   }
   
-  .toc-list {
+  .toc-list,
+  .w .toc-list {
     list-style: none !important;
     padding: 0 !important;
     margin: 0 !important;
+    margin-left: 0 !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 0.5rem !important;
+    gap: 0.35rem !important;
   }
   
   .toc-item {
