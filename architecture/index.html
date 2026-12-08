@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소프트웨어 아키텍처 학습 &amp; 포트폴리오 아카이브</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --accent-border: #93c5fd;
+      --code-bg: #f1f5f9;
+      --pre-bg: #0f172a;
+      --pre-text: #e2e8f0;
+      --success: #16a34a;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --sidebar-w: 300px;
+      --header-h: 60px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --border: #273449;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: #3b82f6;
+      --code-bg: #1e293b;
+      --pre-bg: #020617;
+      --pre-text: #e2e8f0;
+      --success: #4ade80;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .progress-pill strong {
+      color: var(--success);
+    }
+
+    .theme-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 12px 32px;
+      z-index: 30;
+      transition: transform 0.2s ease;
+    }
+
+    .search-box {
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      padding-bottom: 10px;
+      z-index: 5;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .nav-group {
+      margin-top: 14px;
+    }
+
+    .nav-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      margin-bottom: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: var(--text);
+      text-decoration: none;
+      transition: background 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-soft);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-check {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .nav-label {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .search-empty {
+      padding: 20px 10px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 28px 24px 64px;
+    }
+
+    .article-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 34px 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .doc-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .doc-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .done-toggle-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .done-toggle-btn.is-done {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .offline-banner {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+    }
+
+    /* Rendered Markdown Styles */
+    .markdown-body h1 {
+      font-size: 1.85rem;
+      line-height: 1.3;
+      margin-top: 0;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .markdown-body h2 {
+      font-size: 1.35rem;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.12rem;
+      margin-top: 22px;
+      margin-bottom: 8px;
+    }
+
+    .markdown-body p {
+      margin: 10px 0 14px;
+    }
+
+    .markdown-body ul,
+    .markdown-body ol {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+    }
+
+    .markdown-body li {
+      margin: 5px 0;
+    }
+
+    .markdown-body blockquote {
+      margin: 16px 0;
+      padding: 14px 18px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      color: var(--text);
+    }
+
+    .markdown-body blockquote p:last-child,
+    .markdown-body blockquote ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .markdown-body blockquote p:first-child {
+      margin-top: 0;
+    }
+
+    .markdown-body a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .markdown-body a:hover {
+      text-decoration: underline;
+    }
+
+    .markdown-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .markdown-body pre {
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 16px 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .markdown-body th,
+    .markdown-body td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .markdown-body th:last-child,
+    .markdown-body td:last-child {
+      border-right: none;
+    }
+
+    .markdown-body tr:last-child td {
+      border-bottom: none;
+    }
+
+    .markdown-body th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .markdown-body tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.06);
+    }
+
+    .markdown-body hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 26px 0;
+    }
+
+    .mermaid-card {
+      margin: 18px 0;
+      padding: 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .mermaid-card svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Footer Prev/Next */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pager-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .pager-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pager-btn.next {
+      text-align: right;
+    }
+
+    .pager-btn.disabled {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .pager-dir {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pager-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .backdrop {
+      display: none;
+    }
+
+    @media (max-width: 920px) {
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .brand-badge {
+        display: none;
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .backdrop.open {
+        display: block;
+        position: fixed;
+        inset: var(--header-h) 0 0 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 25;
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 16px 12px 48px;
+      }
+
+      .article-wrap {
+        padding: 22px 18px;
+      }
+
+      .pager {
+        flex-direction: column;
+      }
+
+      .pager-btn.next {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="목차 열기">☰</button>
+      <a class="brand" href="#doc=README.md" id="brandHome">
+        <span>소프트웨어 아키텍처 아카이브</span>
+        <span class="brand-badge">2판 전 27장 완결</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <div class="progress-pill" id="progressPill">공부 완료: <strong>0 / 32</strong></div>
+      <button class="theme-btn" id="themeBtn">다크 모드</button>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="챕터 · 용어 · 키워드 검색..." />
+      </div>
+      <nav id="navContainer"></nav>
+    </aside>
+
+    <main class="main">
+      <article class="article-wrap">
+        <div class="doc-meta-bar">
+          <span class="doc-path" id="docPathLabel">README.md</span>
+          <button class="done-toggle-btn" id="doneToggleBtn">이 챕터 공부 완료 체크</button>
+        </div>
+        <div id="offlineNotice"></div>
+        <div class="markdown-body" id="content"></div>
+        <div class="pager" id="pager"></div>
+      </article>
+    </main>
+  </div>
+
+  <!-- Local Markdown bundle (avoids file:// CORS errors) -->
+  <script src="./viewer-data.js"></script>
+  <!-- Markdown & Mermaid UMD CDN scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+
+  <script>
+    (function () {
+      const NAV_GROUPS = [
+        {
+          title: "시작하기",
+          items: [
+            { path: "README.md", title: "전체 목차 & 학습 로드맵", trackable: false }
+          ]
+        },
+        {
+          title: "00. 제로 베이스 가이드",
+          items: [
+            { path: "00-guide/01-architecture-big-picture.md", title: "01. 전체 지도 (6개 구역)", trackable: true },
+            { path: "00-guide/02-glossary.md", title: "02. 제로 베이스 용어 사전", trackable: true },
+            { path: "00-guide/03-styles-comparison.md", title: "03. 9가지 스타일 비교표", trackable: true },
+            { path: "00-guide/04-language-and-tech-choice.md", title: "04. 언어·툴 선택 가이드", trackable: true },
+            { path: "00-guide/05-domains-and-tech-map.md", title: "05. 분야별 언어·툴 지도 (장비·게임 등)", trackable: true }
+          ]
+        },
+        {
+          title: "Part I. 기초 체력 (1~8장)",
+          items: [
+            { path: "part1-foundations/ch01-introduction.md", title: "Ch 01. 아키텍처란 무엇인가?", trackable: true },
+            { path: "part1-foundations/ch02-architectural-thinking.md", title: "Ch 02. 아키텍트처럼 생각하기", trackable: true },
+            { path: "part1-foundations/ch03-modularity.md", title: "Ch 03. 서랍 정리정돈 (모듈성)", trackable: true },
+            { path: "part1-foundations/ch04-architecture-characteristics-defined.md", title: "Ch 04. 자동차의 체력과 성격", trackable: true },
+            { path: "part1-foundations/ch05-identifying-characteristics.md", title: "Ch 05. 꼭 필요한 성격 3~5개", trackable: true },
+            { path: "part1-foundations/ch06-measuring-and-governing.md", title: "Ch 06. 자동 건강검진 알람", trackable: true },
+            { path: "part1-foundations/ch07-scope-of-characteristics.md", title: "Ch 07. 운명 공동체 (퀀텀)", trackable: true },
+            { path: "part1-foundations/ch08-component-based-thinking.md", title: "Ch 08. 방 나누기 (컴포넌트)", trackable: true }
+          ]
+        },
+        {
+          title: "Part II. 건축 양식 도감 (9~20장)",
+          items: [
+            { path: "part2-styles/ch09-foundations-of-styles.md", title: "Ch 09. 스타일 기초 & 8가지 착각", trackable: true },
+            { path: "part2-styles/ch10-layered.md", title: "Ch 10. 3층 건물 (계층형)", trackable: true },
+            { path: "part2-styles/ch11-modular-monolith.md", title: "Ch 11. 방 나뉜 아파트 (모듈러 모놀리스)", trackable: true },
+            { path: "part2-styles/ch12-pipeline.md", title: "Ch 12. 컨베이어 벨트 (파이프라인)", trackable: true },
+            { path: "part2-styles/ch13-microkernel.md", title: "Ch 13. 닌텐도 본체+칩 (마이크로커널)", trackable: true },
+            { path: "part2-styles/ch14-service-based.md", title: "Ch 14. 백화점 푸드코트 (서비스 기반)", trackable: true },
+            { path: "part2-styles/ch15-event-driven.md", title: "Ch 15. 주문 벨 방송 (이벤트 기반)", trackable: true },
+            { path: "part2-styles/ch16-space-based.md", title: "Ch 16. 티켓팅 매대 (공간 기반)", trackable: true },
+            { path: "part2-styles/ch17-orchestration-soa.md", title: "Ch 17. 중앙 관제실 (옛 SOA)", trackable: true },
+            { path: "part2-styles/ch18-microservices.md", title: "Ch 18. 독립 점포들 (마이크로서비스)", trackable: true },
+            { path: "part2-styles/ch19-choosing-the-style.md", title: "Ch 19. 내 스타일 고르기", trackable: true },
+            { path: "part2-styles/ch20-architectural-patterns.md", title: "Ch 20. 만능 인테리어 기법 (패턴)", trackable: true }
+          ]
+        },
+        {
+          title: "Part III. 실무 도구와 협업 (21~27장)",
+          items: [
+            { path: "part3-techniques/ch21-architectural-decisions.md", title: "Ch 21. 설계 결정 일지 (ADR)", trackable: true },
+            { path: "part3-techniques/ch22-analyzing-risk.md", title: "Ch 22. 안전 점검 (리스크 스토밍)", trackable: true },
+            { path: "part3-techniques/ch23-diagramming-architecture.md", title: "Ch 23. 4단계 지도 (C4 모델)", trackable: true },
+            { path: "part3-techniques/ch24-making-teams-effective.md", title: "Ch 24. 팀 구조 = 시스템 (콘웨이)", trackable: true },
+            { path: "part3-techniques/ch25-negotiation-and-leadership.md", title: "Ch 25. 설득과 협상 기술", trackable: true },
+            { path: "part3-techniques/ch26-architectural-intersections.md", title: "Ch 26. 클라우드·데이터·AI 교차점", trackable: true },
+            { path: "part3-techniques/ch27-laws-revisited.md", title: "Ch 27. 아키텍처 법칙 총정리", trackable: true }
+          ]
+        },
+        {
+          title: "템플릿",
+          items: [
+            { path: "_templates/chapter-template.md", title: "챕터 정리 표준 템플릿", trackable: false },
+            { path: "_templates/adr-template.md", title: "ADR 설계 결정 일지 템플릿", trackable: false }
+          ]
+        }
+      ];
+
+      const FLAT_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+      const TRACKABLE_TOTAL = FLAT_ITEMS.filter((i) => i.trackable).length;
+      const STORAGE_DONE = "arch_portfolio_done_v1";
+      const STORAGE_THEME = "arch_portfolio_theme_v1";
+
+      const docs = window.ARCHIVE_DOCS || {};
+      const contentEl = document.getElementById("content");
+      const navContainer = document.getElementById("navContainer");
+      const searchInput = document.getElementById("searchInput");
+      const docPathLabel = document.getElementById("docPathLabel");
+      const doneToggleBtn = document.getElementById("doneToggleBtn");
+      const progressPill = document.getElementById("progressPill");
+      const pagerEl = document.getElementById("pager");
+      const themeBtn = document.getElementById("themeBtn");
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("backdrop");
+      const menuBtn = document.getElementById("menuBtn");
+      const offlineNotice = document.getElementById("offlineNotice");
+
+      let currentPath = "README.md";
+
+      function loadDoneMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_DONE) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveDoneMap(map) {
+        try {
+          localStorage.setItem(STORAGE_DONE, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function updateProgressUI() {
+        const doneMap = loadDoneMap();
+        const doneCount = FLAT_ITEMS.filter((i) => i.trackable && doneMap[i.path]).length;
+        progressPill.innerHTML = "공부 완료: <strong>" + doneCount + " / " + TRACKABLE_TOTAL + "</strong>";
+
+        const isDone = !!doneMap[currentPath];
+        doneToggleBtn.classList.toggle("is-done", isDone);
+        doneToggleBtn.textContent = isDone ? "✓ 공부 완료됨 (취소)" : "이 챕터 공부 완료 체크";
+      }
+
+      function toggleDone(path) {
+        const map = loadDoneMap();
+        if (map[path]) {
+          delete map[path];
+        } else {
+          map[path] = true;
+        }
+        saveDoneMap(map);
+        updateProgressUI();
+        renderSidebar(searchInput.value);
+      }
+
+      function resolveRelPath(basePath, href) {
+        const cleanHref = href.split("#")[0].split("?")[0];
+        const baseParts = basePath.split("/");
+        baseParts.pop(); // remove filename
+        const relParts = cleanHref.split("/");
+        for (const seg of relParts) {
+          if (!seg || seg === ".") continue;
+          if (seg === "..") {
+            baseParts.pop();
+          } else {
+            baseParts.push(seg);
+          }
+        }
+        return baseParts.join("/");
+      }
+
+      function renderSidebar(query) {
+        const q = (query || "").trim().toLowerCase();
+        const doneMap = loadDoneMap();
+        navContainer.innerHTML = "";
+        let totalVisible = 0;
+
+        for (const group of NAV_GROUPS) {
+          const matched = group.items.filter((item) => {
+            if (!q) return true;
+            const titleHit = item.title.toLowerCase().includes(q) || item.path.toLowerCase().includes(q);
+            const bodyHit = (docs[item.path] || "").toLowerCase().includes(q);
+            return titleHit || bodyHit;
+          });
+
+          if (matched.length === 0) continue;
+          totalVisible += matched.length;
+
+          const groupEl = document.createElement("div");
+          groupEl.className = "nav-group";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "nav-group-title";
+          titleEl.textContent = group.title;
+          groupEl.appendChild(titleEl);
+
+          for (const item of matched) {
+            const row = document.createElement("div");
+            row.className = "nav-item" + (item.path === currentPath ? " active" : "");
+
+            if (item.trackable) {
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.className = "nav-check";
+              cb.checked = !!doneMap[item.path];
+              cb.title = "공부 완료 표시";
+              cb.addEventListener("click", (ev) => {
+                ev.stopPropagation();
+                toggleDone(item.path);
+              });
+              row.appendChild(cb);
+            }
+
+            const label = document.createElement("span");
+            label.className = "nav-label";
+            label.textContent = item.title;
+            row.appendChild(label);
+
+            row.addEventListener("click", () => {
+              navigateTo(item.path);
+              closeMobileSidebar();
+            });
+
+            groupEl.appendChild(row);
+          }
+
+          navContainer.appendChild(groupEl);
+        }
+
+        if (totalVisible === 0) {
+          const empty = document.createElement("div");
+          empty.className = "search-empty";
+          empty.textContent = "검색 결과가 없습니다.";
+          navContainer.appendChild(empty);
+        }
+      }
+
+      function renderPager(path) {
+        const idx = FLAT_ITEMS.findIndex((i) => i.path === path);
+        const prev = idx > 0 ? FLAT_ITEMS[idx - 1] : null;
+        const next = idx >= 0 && idx < FLAT_ITEMS.length - 1 ? FLAT_ITEMS[idx + 1] : null;
+
+        pagerEl.innerHTML = "";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.className = "pager-btn prev" + (prev ? "" : " disabled");
+        if (prev) {
+          prevBtn.innerHTML = '<span class="pager-dir">← 이전 문서</span><span class="pager-title"></span>';
+          prevBtn.querySelector(".pager-title").textContent = prev.title;
+          prevBtn.addEventListener("click", () => navigateTo(prev.path));
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "pager-btn next" + (next ? "" : " disabled");
+        if (next) {
+          nextBtn.innerHTML = '<span class="pager-dir">다음 문서 →</span><span class="pager-title"></span>';
+          nextBtn.querySelector(".pager-title").textContent = next.title;
+          nextBtn.addEventListener("click", () => navigateTo(next.path));
+        }
+
+        pagerEl.appendChild(prevBtn);
+        pagerEl.appendChild(nextBtn);
+      }
+
+      async function renderMermaidBlocks() {
+        const codeBlocks = contentEl.querySelectorAll("pre > code.language-mermaid");
+        if (codeBlocks.length === 0) return;
+
+        for (const codeEl of codeBlocks) {
+          const pre = codeEl.parentElement;
+          const card = document.createElement("div");
+          card.className = "mermaid-card";
+          const div = document.createElement("div");
+          div.className = "mermaid";
+          div.textContent = codeEl.textContent;
+          card.appendChild(div);
+          pre.replaceWith(card);
+        }
+
+        if (typeof window.mermaid !== "undefined") {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          try {
+            window.mermaid.initialize({
+              startOnLoad: false,
+              theme: isDark ? "dark" : "default",
+              securityLevel: "loose"
+            });
+            await window.mermaid.run({
+              nodes: contentEl.querySelectorAll(".mermaid")
+            });
+          } catch (err) {
+            console.warn("Mermaid render warning:", err);
+          }
+        }
+      }
+
+      function wrapTables() {
+        const tables = contentEl.querySelectorAll("table");
+        for (const tbl of tables) {
+          if (tbl.parentElement && tbl.parentElement.classList.contains("table-scroll")) continue;
+          const wrapper = document.createElement("div");
+          wrapper.className = "table-scroll";
+          tbl.parentNode.insertBefore(wrapper, tbl);
+          wrapper.appendChild(tbl);
+        }
+      }
+
+      async function renderDoc(path) {
+        if (!docs[path]) {
+          path = "README.md";
+        }
+        currentPath = path;
+        docPathLabel.textContent = path;
+        offlineNotice.innerHTML = "";
+
+        const md = docs[path] || "# 문서를 찾을 수 없습니다\n`build-html.ps1`을 실행해 `viewer-data.js`를 생성해 주세요.";
+
+        if (typeof window.marked !== "undefined") {
+          window.marked.setOptions({ gfm: true, breaks: false });
+          contentEl.innerHTML = window.marked.parse(md);
+          wrapTables();
+          await renderMermaidBlocks();
+        } else {
+          offlineNotice.innerHTML =
+            '<div class="offline-banner">현재 오프라인 상태이거나 CDN에 연결할 수 없어 원문 텍스트 모드로 표시됩니다. 인터넷 연결 후 새로고침하면 표와 Mermaid 다이어그램이 예쁘게 렌더링됩니다.</div>';
+          const pre = document.createElement("pre");
+          pre.textContent = md;
+          contentEl.innerHTML = "";
+          contentEl.appendChild(pre);
+        }
+
+        // Intercept link clicks inside rendered content
+        contentEl.querySelectorAll("a[href]").forEach((a) => {
+          const href = a.getAttribute("href");
+          if (!href) return;
+          if (href.startsWith("http://") || href.startsWith("https://")) {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener noreferrer");
+          } else if (href.startsWith("#")) {
+            // keep local anchor behavior
+          } else {
+            a.addEventListener("click", (ev) => {
+              const target = resolveRelPath(currentPath, href);
+              if (docs[target]) {
+                ev.preventDefault();
+                navigateTo(target);
+              }
+            });
+          }
+        });
+
+        renderSidebar(searchInput.value);
+        renderPager(currentPath);
+        updateProgressUI();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function navigateTo(path) {
+        const targetHash = "#doc=" + encodeURIComponent(path);
+        if (window.location.hash !== targetHash) {
+          window.location.hash = targetHash;
+        } else {
+          renderDoc(path);
+        }
+      }
+
+      function getPathFromHash() {
+        const h = window.location.hash || "";
+        if (h.startsWith("#doc=")) {
+          const decoded = decodeURIComponent(h.slice(5));
+          if (docs[decoded]) return decoded;
+        }
+        return "README.md";
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeBtn.textContent = theme === "dark" ? "라이트 모드" : "다크 모드";
+        try {
+          localStorage.setItem(STORAGE_THEME, theme);
+        } catch (e) {}
+      }
+
+      function openMobileSidebar() {
+        sidebar.classList.add("open");
+        backdrop.classList.add("open");
+      }
+
+      function closeMobileSidebar() {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+
+      // Events
+      themeBtn.addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(cur);
+        renderDoc(currentPath);
+      });
+
+      doneToggleBtn.addEventListener("click", () => {
+        toggleDone(currentPath);
+      });
+
+      searchInput.addEventListener("input", () => {
+        renderSidebar(searchInput.value);
+      });
+
+      menuBtn.addEventListener("click", () => {
+        if (sidebar.classList.contains("open")) {
+          closeMobileSidebar();
+        } else {
+          openMobileSidebar();
+        }
+      });
+
+      backdrop.addEventListener("click", closeMobileSidebar);
+
+      window.addEventListener("hashchange", () => {
+        renderDoc(getPathFromHash());
+      });
+
+      // Init
+      let savedTheme = "light";
+      try {
+        savedTheme = localStorage.getItem(STORAGE_THEME) || "light";
+      } catch (e) {}
+      applyTheme(savedTheme);
+      renderDoc(getPathFromHash());
+    })();
+  </script>
+</body>
+</html>
