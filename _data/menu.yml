@@ -78,6 +78,21 @@ entries:
         post_list:
           category: 반도체제조공정
 
+  - title: 🏗️ 소프트웨어 아키텍처 (Software Architecture)
+    entries:
+      - title: 🗺️ 00. 아키텍처 입문 가이드 (전체 지도 · 용어 · 기술 선택)
+        post_list:
+          category: 아키텍처_가이드
+      - title: 🧱 Part 1. 아키텍처 기초 (Ch.01~08)
+        post_list:
+          category: 아키텍처_기초
+      - title: 🏛️ Part 2. 아키텍처 스타일 (Ch.09~20)
+        post_list:
+          category: 아키텍처_스타일
+      - title: 🛠️ Part 3. 아키텍처 기법과 소프트 스킬 (Ch.21~27)
+        post_list:
+          category: 아키텍처_기법
+
   - title: 📂 전체 글 보기 (All Posts)
     post_list:
       # limit: 10
