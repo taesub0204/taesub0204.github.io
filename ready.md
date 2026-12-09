@@ -444,7 +444,7 @@ body[a="dark"] .ready-table tr:hover td {
 
   <p>
     <strong>바이브 코딩(Vibe Coding)</strong>은 자연어로 원하는 기능과 의도를 설명하면 AI가 즉각 코드를 생성하고 빌드해 주는 개발 방식을 뜻합니다.  
-    <code>Cursor</code>, <code>Claude Code</code>, <code>GitHub Copilot</code>, <code>Aider</code>, <code>Windsurf</code> 등의 차세대 AI 도구들이 이 흐름을 가속화하고 있습니다.
+    <code>Claude Code</code>, <code>OpenAI Codex</code>, <code>Antigravity</code>, <code>Gemini CLI</code>, <code>GitHub Copilot Agent</code> 등의 차세대 AI 도구들이 이 흐름을 가속화하고 있습니다.
   </p>
 
   <div class="ready-grid-2">
@@ -503,7 +503,7 @@ body[a="dark"] .ready-table tr:hover td {
       <tbody>
         <tr>
           <td><span class="domain-tag">🤖 AI 도구 숙련도</span></td>
-          <td><code>Cursor</code>, <code>Claude Code</code>, <code>GitHub Copilot</code>, <code>Aider</code>, <code>Windsurf</code> 등을 실제로 깊게 써보기</td>
+          <td><code>Claude Code</code>, <code>OpenAI Codex</code>, <code>Antigravity</code>, <code>Gemini CLI</code>, <code>GitHub Copilot Agent</code> 등 자율형 AI 에이전트를 실무에 깊게 활용하기</td>
           <td><span class="importance-badge">도구를 못 쓰면 생산성이 경쟁자에게 밀림</span></td>
         </tr>
         <tr>
